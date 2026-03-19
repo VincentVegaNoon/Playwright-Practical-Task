@@ -2,17 +2,17 @@ export class RegisterPage {
   constructor(page) {
     this.page = page;
 
-    this.inputFirstName = page.locator("#first_name");
-    this.inputLastName = page.locator("#last_name");
-    this.inputDob = page.locator("#dob");
-    this.inputAddress = page.locator("#street");
-    this.inputPostcode = page.locator("#postal_code");
-    this.inputCity = page.locator("#city");
-    this.inputState = page.locator("#state");
-    this.selectCountry = page.locator("#country");
-    this.inputPhone = page.locator("#phone");
-    this.inputEmail = page.locator("#email");
-    this.inputPassword = page.locator("#password");
+    this.inputFirstName = page.locator('#first_name');
+    this.inputLastName = page.locator('#last_name');
+    this.inputDob = page.locator('#dob');
+    this.inputAddress = page.locator('#street');
+    this.inputPostcode = page.locator('#postal_code');
+    this.inputCity = page.locator('#city');
+    this.inputState = page.locator('#state');
+    this.selectCountry = page.locator('#country');
+    this.inputPhone = page.locator('#phone');
+    this.inputEmail = page.locator('#email');
+    this.inputPassword = page.locator('#password');
     this.btnSubmit = page.locator('[data-test="register-submit"]');
   }
 
