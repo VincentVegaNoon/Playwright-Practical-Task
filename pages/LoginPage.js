@@ -1,5 +1,8 @@
-export class LoginPage {
+import { BasePage } from '../core/BasePage';
+
+export class LoginPage extends BasePage {
   constructor(page) {
+    super(page);
     this.page = page;
     this.linkRegister = page.locator('[data-test="register-link"]');
     this.inputEmail = page.locator('#email');

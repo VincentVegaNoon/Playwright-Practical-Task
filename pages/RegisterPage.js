@@ -1,5 +1,8 @@
-export class RegisterPage {
+import { BasePage } from '../core/BasePage';
+
+export class RegisterPage extends BasePage {
   constructor(page) {
+    super(page);
     this.page = page;
 
     this.inputFirstName = page.locator('#first_name');

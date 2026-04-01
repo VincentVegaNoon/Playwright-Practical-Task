@@ -1,5 +1,8 @@
-export class Navbar {
+import { BasePage } from '../core/BasePage';
+
+export class NavbarPage extends BasePage {
   constructor(page) {
+    super(page);
     this.page = page;
     this.signInLink = page.locator('[data-test="nav-sign-in"]');
     this.cartBadge = page.locator('[data-test="cart-quantity"]');

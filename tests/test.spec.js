@@ -1,36 +1,15 @@
-import { test, expect } from '@playwright/test';
-import { HomePage } from '../pages/HomePage';
-import { Navbar } from '../pages/NavbarPage';
-import { LoginPage } from '../pages/LoginPage';
-import { RegisterPage } from '../pages/RegisterPage';
+import { test, expect } from '../core/fixtures';
 import { testData } from '../data/testData';
-import { ProductPage } from '../pages/ProductPage';
 
 test.describe('ToolShop User Journey', () => {
-  let homePage;
-  let navbar;
-  let loginPage;
-  let registerPage;
-  let productPage;
-
-  test.beforeEach(async ({ page }) => {
-    homePage = new HomePage(page);
-    navbar = new Navbar(page);
-    loginPage = new LoginPage(page);
-    registerPage = new RegisterPage(page);
-    productPage = new ProductPage(page);
+  test('1. Search for a product', async ({ homePage }) => {
     await homePage.open();
-  });
-
-  test('1. Search for a product', async () => {
     await homePage.searchForProduct(testData.searchQuery);
-    const results = await homePage.getVisibleProductNames();
-
-    expect(results.length).toBeGreaterThan(0, 'Should find atleast one product');
-    expect(results[0]).toContain(testData.searchQuery);
+    await expect(homePage.firstProduct).toContainText(testData.searchQuery);
   });
 
-  test('6. New user registration', async () => {
+  test('6. New user registration', async ({ homePage, navbar, loginPage, registerPage }) => {
+    await homePage.open();
     await navbar.goToLogin();
     await loginPage.goToRegistration();
 
@@ -40,12 +19,14 @@ test.describe('ToolShop User Journey', () => {
     });
   });
 
-  test('2. Successful login', async () => {
+  test('2. Successful login', async ({ homePage, navbar, loginPage }) => {
+    await homePage.open();
     await navbar.goToLogin();
     await loginPage.login(testData.uniqueEmail, testData.newUser.password);
   });
 
-  test('4. Add product to shopping cart', async () => {
+  test('4. Add product to shopping cart', async ({ homePage, navbar, productPage }) => {
+    await homePage.open();
     await homePage.searchForProduct(testData.productToCart);
     await homePage.openProductDetails(testData.productToCart);
     await productPage.addToCart();

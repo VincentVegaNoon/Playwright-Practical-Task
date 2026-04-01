@@ -1,18 +1,18 @@
-import { expect } from '@playwright/test';
+import { BasePage } from '../core/BasePage';
 
-export class HomePage {
+export class HomePage extends BasePage {
   constructor(page) {
-    this.page = page;
-    this.searchInput = page.locator('[data-test="search-query"]');
-    this.searchButton = page.locator('[data-test="search-submit"]');
-    this.productTitles = page.locator('.card-title');
-    this.firstProduct = page.locator('.card-title').first();
+    super(page);
+
+    this.searchInput = this.page.locator('[data-test="search-query"]');
+    this.searchButton = this.page.locator('[data-test="search-submit"]');
+    this.productTitles = this.page.locator('.card-title');
+    this.firstProduct = this.page.locator('.card-title').first();
   }
 
   async searchForProduct(productName) {
     await this.searchInput.fill(productName);
     await this.searchButton.click();
-    await expect(this.firstProduct).toContainText(productName);
   }
 
   async getVisibleProductNames() {
@@ -23,8 +23,7 @@ export class HomePage {
     const productTitle = await this.page.getByRole('heading', { name: productName, exact: true });
     await productTitle.click();
   }
-
   async open() {
-    await this.page.goto('/');
+    await super.open('/');
   }
 }
